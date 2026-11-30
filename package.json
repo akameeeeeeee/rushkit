@@ -2,7 +2,7 @@
   "name": "rushkit",
   "private": true,
   "version": "1.0.0",
-  "description": "La boîte à outils du monteur, dans votre navigateur : sous-titres animés, overlays, étalonnage LOG et outils, 100 % local.",
+  "description": "The video editor's toolkit, in your browser: animated subtitles, overlays, LOG color grading and tools, 100% local.",
   "type": "module",
   "scripts": {
     "dev": "vite",

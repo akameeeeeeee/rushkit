@@ -1,5 +1,5 @@
 /**
- * Two-language UI (French by default, English).
+ * Two-language UI (English by default, French on request from the ••• menu).
  * Strings are written in place as L('français', 'English'), so each text stays next to its
  * translation. The language is read once at startup; switching reloads the page, which also
  * re-evaluates the static data tables (asset names, presets…).
@@ -16,8 +16,8 @@ function detect(): Lang {
   } catch {
     /* storage unavailable */
   }
-  const nav = typeof navigator !== 'undefined' ? navigator.language || '' : '';
-  return nav && !nav.toLowerCase().startsWith('fr') ? 'en' : 'fr';
+  // English for every first visit; French only once chosen in the ••• menu
+  return 'en';
 }
 
 export const LANG: Lang = detect();
@@ -42,6 +42,6 @@ export function setLang(next: Lang): void {
 
 if (typeof document !== 'undefined') document.documentElement.lang = LANG;
 
-if (typeof document !== 'undefined' && isEn) {
-  document.title = 'RushKit — The video editor’s toolkit, in your browser';
+if (typeof document !== 'undefined' && !isEn) {
+  document.title = 'RushKit — La boîte à outils du monteur, dans votre navigateur';
 }
