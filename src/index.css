@@ -1,0 +1,499 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  --color-apple-bg: #ffffff;
+  --color-apple-surface: #f5f5f7;
+  --color-apple-surface-hover: #ececef;
+  --color-apple-ink: #1d1d1f;
+  --color-apple-secondary: #6e6e73;
+  --color-apple-tertiary: #86868b;
+  --color-apple-blue: #0071e3;
+  --color-apple-blue-hover: #0077ed;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+    --apple-bg: #ffffff;
+    --apple-surface: #f5f5f7;
+    --apple-surface-hover: #ececef;
+    --apple-ink: #1d1d1f;
+    --apple-secondary: #6e6e73;
+    --apple-tertiary: #86868b;
+    --apple-blue: #0071e3;
+    --apple-blue-hover: #0077ed;
+    --apple-border: rgba(0, 0, 0, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Reserve the scrollbar lane so page width never changes between pages */
+    scrollbar-gutter: stable;
+    background-color: var(--apple-bg);
+    color: var(--apple-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--apple-bg);
+    color: var(--apple-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  #root {
+    min-height: 100%;
+  }
+
+  /* Apple-style editorial wrapping: no orphan words on headlines/paragraphs */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* SF tabular numerals for live readouts (replaces monospace on UI values) */
+.apple-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Apple Frosted Glass Surface
+   ========================================================================== */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* ==========================================================================
+   macOS / iOS Precision Range Slider
+   ========================================================================== */
+input[type="range"],
+.apple-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track,
+.apple-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-accent, var(--range-accent, #0071e3)) 0%,
+    var(--slider-accent, var(--range-accent, #0071e3)) var(--range-progress, 50%),
+    var(--slider-track, #e5e5ea) var(--range-progress, 50%),
+    var(--slider-track, #e5e5ea) 100%
+  );
+  transition: background-color 150ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb,
+.apple-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  margin-top: -7px;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.22),
+    0 0.5px 1px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+.apple-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.24),
+    0 0.5px 1.5px rgba(0, 0, 0, 0.14);
+}
+
+input[type="range"]:active::-webkit-slider-thumb,
+.apple-slider:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    0 0.5px 1.5px rgba(0, 0, 0, 0.16);
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb,
+.apple-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 3px rgba(0, 113, 227, 0.22),
+    0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+input[type="range"]::-moz-range-track,
+.apple-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--slider-track, #e5e5ea);
+}
+
+input[type="range"]::-moz-range-progress,
+.apple-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--slider-accent, var(--range-accent, #0071e3));
+}
+
+input[type="range"]::-moz-range-thumb,
+.apple-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.22),
+    0 0.5px 1px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease;
+}
+
+input[type="range"]:hover::-moz-range-thumb,
+.apple-slider:hover::-moz-range-thumb,
+input[type="range"]:active::-moz-range-thumb,
+.apple-slider:active::-moz-range-thumb {
+  transform: scale(1.08);
+}
+
+input[type="range"]:disabled,
+.apple-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Color swatch reset for light Apple UI */
+input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Apple Intelligence Subtle Iridescent Focus Ring
+   ========================================================================== */
+@keyframes apple-ai-shimmer {
+  0% {
+    background-position: 0% 50%, 0% 50%;
+  }
+  50% {
+    background-position: 0% 50%, 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%, 0% 50%;
+  }
+}
+
+.apple-ai-ring {
+  border: 1px solid #e5e5ea;
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.apple-ai-ring:hover {
+  border-color: #d2d2d7;
+}
+
+.apple-ai-ring:focus,
+.apple-ai-ring:focus-within {
+  border-color: transparent;
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(115deg, #0071e3, #8b5cf6, #ec4899, #f59e0b, #0071e3);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 220% 220%;
+  animation: apple-ai-shimmer 7s ease infinite;
+  box-shadow:
+    0 0 0 3px rgba(0, 113, 227, 0.08),
+    0 6px 24px -6px rgba(139, 92, 246, 0.22),
+    0 4px 16px -6px rgba(236, 72, 153, 0.16),
+    0 2px 10px -4px rgba(245, 158, 11, 0.14);
+}
+
+/* ==========================================================================
+   Xcode Dark Syntax Highlighting Tokens (#161618 / #1d1d1f surface)
+   ========================================================================== */
+.forge-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  tab-size: 2;
+  color: #f5f5f7;
+  background-color: #161618;
+  counter-reset: line;
+}
+
+.forge-code-line {
+  display: block;
+  padding: 0 1.25rem 0 0;
+  white-space: pre;
+}
+
+.forge-code-line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 3.25rem;
+  padding-right: 1rem;
+  margin-right: 0.875rem;
+  text-align: right;
+  color: #545458;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  user-select: none;
+}
+
+.tok-keyword {
+  color: #fc5fa3;
+  font-weight: 500;
+}
+
+.tok-type {
+  color: #5dd8ff;
+}
+
+.tok-string {
+  color: #fc6a5d;
+}
+
+.tok-number {
+  color: #d0bf69;
+}
+
+.tok-comment {
+  color: #6c7986;
+  font-style: italic;
+}
+
+.tok-tag {
+  color: #fc5fa3;
+}
+
+.tok-attr {
+  color: #5dd8ff;
+}
+
+.tok-punct {
+  color: #8e8e93;
+}
+
+.tok-fn {
+  color: #a167e6;
+}
+
+/* ==========================================================================
+   Subtle Apple-Style Scrollbars
+   ========================================================================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.forge-code,
+.apple-dark-scroll {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.forge-code::-webkit-scrollbar-thumb,
+.apple-dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.forge-code::-webkit-scrollbar-thumb:hover,
+.apple-dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* ==========================================================================
+   Gentle Apple Entrance Transitions
+   ========================================================================== */
+/* Page switch = pure cross-fade: no vertical movement, so every element keeps its exact position */
+@keyframes apple-fade-up {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.apple-fade-up {
+  animation: apple-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ==========================================================================
+   Micro-interactions
+   ========================================================================== */
+
+/* Soft fade for panels that swap in place (Couleur / Rendu Cinéma, disclosures) */
+@keyframes apple-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.apple-fade-in {
+  animation: apple-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Toast entrance (uses transform; Tailwind v4 centering uses the separate `translate` property) */
+@keyframes apple-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.apple-toast-in {
+  animation: apple-toast-in 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* iOS-like press feedback on every enabled button (unlayered: wins over utilities) */
+button:not(:disabled):active {
+  scale: 0.97;
+}
+
+.apple-press:not(:disabled):active {
+  scale: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  button:not(:disabled):active,
+  .apple-press:not(:disabled):active {
+    scale: none;
+  }
+
+  .apple-fade-in,
+  .apple-toast-in,
+  .apple-fade-up,
+  .apple-ai-ring:focus,
+  .apple-ai-ring:focus-within {
+    animation: none;
+  }
+}
+
+/* Transparency checkerboard (asset preview) */
+:root {
+  --checker-a: #f0f0f3;
+  --checker-b: #ffffff;
+}
+
+/* ==========================================================================
+   Dark appearance (hand-tuned parts; palette mappings live in dark.css)
+   ========================================================================== */
+html.dark,
+html.dark body.bg-white,
+html.dark .app-root.bg-white {
+  background-color: #000;
+  color: #f5f5f7;
+}
+
+html.dark .apple-glass {
+  background: rgba(22, 22, 23, 0.72);
+}
+
+html.dark {
+  --slider-track: #3a3a3c;
+  --rk-mark-ink: #000;
+  --checker-a: #1c1c1e;
+  --checker-b: #26262a;
+}
+
+/* Big "dark" showcase cards stay dark, one step above the page */
+html.dark .bg-\[\#1d1d1f\][class*='rounded-[2'],
+html.dark .bg-\[\#1d1d1f\][class*='rounded-[3'] {
+  background-color: #1c1c1e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Cross-fade when switching appearance (only during the switch) */
+html.theme-switching,
+html.theme-switching * {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease !important;
+}
