@@ -59,38 +59,58 @@ function enforceCinemaGradingStack(source: EffectStack): EffectStack {
   return cloned;
 }
 
-// URL hash ↔ page (French, shareable): #assets, #sous-titres, #etalonnage, #outils/<outil>
-const TAB_HASH: Record<RushKitTab, string> = {
-  home: '',
+// The address bar always stays on the bare site URL (no #anchor). The current page lives in
+// the browser history state instead, so Back / Forward and a page reload still work.
+// Old #anchor links (French or English) still open the right page, then the URL is cleaned.
+const HASH_PAGE: Record<string, RushKitTab> = {
   assets: 'assets',
-  subtitles: 'sous-titres',
-  grading: 'etalonnage',
-  tools: 'outils',
+  subtitles: 'subtitles',
+  'sous-titres': 'subtitles',
+  'color-grading': 'grading',
+  grading: 'grading',
+  etalonnage: 'grading',
+  tools: 'tools',
+  outils: 'tools',
+};
+const LEGACY_TOOL: Record<string, string> = {
+  'zones-securite': 'safe-zones',
+  'createur-lut': 'lut-creator',
+  convertisseur: 'converter',
+  volume: 'loudness',
+  calculateurs: 'calculators',
+  extracteur: 'frame-grabber',
 };
 
-function routeFromHash(): { tab: RushKitTab; sub: string | null } {
-  const [head, sub] = window.location.hash.replace('#', '').split('/');
-  if (head === 'grading') return { tab: 'grading', sub: null }; // legacy link
-  const tab = (Object.keys(TAB_HASH) as RushKitTab[]).find(
-    (t) => t !== 'home' && TAB_HASH[t] === head
-  );
-  return { tab: tab ?? 'home', sub: tab ? sub || null : null };
+type Route = { tab: RushKitTab; sub: string | null };
+
+function isRoute(v: unknown): v is Route {
+  return !!v && typeof v === 'object' && typeof (v as Route).tab === 'string';
+}
+
+function cleanUrl(): string {
+  return window.location.pathname + window.location.search;
+}
+
+function initialRoute(): Route {
+  if (isRoute(window.history.state)) return window.history.state;
+  const [head, rawSub] = window.location.hash.replace('#', '').split('/');
+  const tab = HASH_PAGE[head] ?? 'home';
+  const sub = tab === 'tools' && rawSub ? LEGACY_TOOL[rawSub] ?? rawSub : null;
+  const route: Route = { tab, sub };
+  window.history.replaceState(route, '', cleanUrl());
+  return route;
 }
 
 export const App: React.FC = () => {
 
-  // Pages synced with the URL hash (back/forward buttons and shareable links)
-  const [route, setRoute] = useState(() => routeFromHash());
+  // Current page, kept in the browser history (Back / Forward) with a clean URL
+  const [route, setRoute] = useState<Route>(() => initialRoute());
   const activeTab = route.tab;
 
   useEffect(() => {
-    const onHashChange = () => setRoute(routeFromHash());
-    window.addEventListener('hashchange', onHashChange);
-    window.addEventListener('popstate', onHashChange);
-    return () => {
-      window.removeEventListener('hashchange', onHashChange);
-      window.removeEventListener('popstate', onHashChange);
-    };
+    const onPopState = (e: PopStateEvent) => setRoute(isRoute(e.state) ? e.state : { tab: 'home', sub: null });
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   // Navbar CTA of the Sous-titres page (registered by the page itself)
@@ -239,11 +259,11 @@ export const App: React.FC = () => {
   }, [activeTab]);
 
   const navigate = useCallback((tab: RushKitTab, sub: string | null = null) => {
-    setRoute({ tab, sub });
-    const base = TAB_HASH[tab];
-    const nextHash = base ? `#${base}${sub ? `/${sub}` : ''}` : '';
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash || window.location.pathname);
+    const next: Route = { tab, sub };
+    setRoute(next);
+    const cur = window.history.state;
+    if (!isRoute(cur) || cur.tab !== tab || cur.sub !== sub) {
+      window.history.pushState(next, '', cleanUrl());
     }
     // Instant jump: the new page cross-fades in from the top, no scroll animation
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });

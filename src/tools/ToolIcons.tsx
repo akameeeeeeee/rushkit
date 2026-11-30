@@ -4,26 +4,26 @@ import React from 'react';
    custom white glyph with depth. 64×64 artboard, any display size. */
 
 export type ToolIconId =
-  | 'zones-securite'
-  | 'createur-lut'
-  | 'convertisseur'
-  | 'volume'
-  | 'calculateurs'
-  | 'extracteur';
+  | 'safe-zones'
+  | 'lut-creator'
+  | 'converter'
+  | 'loudness'
+  | 'calculators'
+  | 'frame-grabber';
 
 const GRADIENTS: Record<ToolIconId, [string, string]> = {
-  'zones-securite': ['#FF5E7E', '#E0124B'],
-  'createur-lut': ['#C86BFA', '#6E3AF0'],
-  convertisseur: ['#3AA0FF', '#0057D9'],
-  volume: ['#4CE07A', '#17A34A'],
-  calculateurs: ['#FFB340', '#F26B0A'],
-  extracteur: ['#3FD8E8', '#0B8FB8'],
+  'safe-zones': ['#FF5E7E', '#E0124B'],
+  'lut-creator': ['#C86BFA', '#6E3AF0'],
+  converter: ['#3AA0FF', '#0057D9'],
+  loudness: ['#4CE07A', '#17A34A'],
+  calculators: ['#FFB340', '#F26B0A'],
+  'frame-grabber': ['#3FD8E8', '#0B8FB8'],
 };
 
 function Glyph({ id, uid }: { id: ToolIconId; uid: string }) {
   const shadow = `url(#ti-sh-${uid})`;
   switch (id) {
-    case 'zones-securite':
+    case 'safe-zones':
       return (
         <g filter={shadow}>
           <rect x="20" y="10" width="24" height="44" rx="6" fill="white" />
@@ -34,7 +34,7 @@ function Glyph({ id, uid }: { id: ToolIconId; uid: string }) {
           <rect x="24.5" y="45" width="10" height="2" rx="1" fill="#E0124B" fillOpacity="0.7" />
         </g>
       );
-    case 'createur-lut':
+    case 'lut-creator':
       return (
         <g filter={shadow}>
           <path d="M32 12L50 22.5L32 33L14 22.5Z" fill="#FFFFFF" />
@@ -45,7 +45,7 @@ function Glyph({ id, uid }: { id: ToolIconId; uid: string }) {
           <circle cx="41" cy="38" r="3.6" fill="#0A84FF" />
         </g>
       );
-    case 'convertisseur':
+    case 'converter':
       return (
         <g filter={shadow}>
           <rect x="13" y="17" width="38" height="30" rx="5" fill="white" />
@@ -59,7 +59,7 @@ function Glyph({ id, uid }: { id: ToolIconId; uid: string }) {
           <path d="M44 32H35M35 32L38.5 28.5M35 32L38.5 35.5" stroke="#0057D9" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       );
-    case 'volume':
+    case 'loudness':
       return (
         <g filter={shadow}>
           {[10, 18, 26, 34, 22, 30, 14, 8].map((h, k) => (
@@ -68,7 +68,7 @@ function Glyph({ id, uid }: { id: ToolIconId; uid: string }) {
           <path d="M11 24H53" stroke="white" strokeOpacity="0.85" strokeWidth="1.6" strokeDasharray="3 2.4" />
         </g>
       );
-    case 'calculateurs':
+    case 'calculators':
       return (
         <g filter={shadow}>
           <rect x="16" y="10" width="32" height="44" rx="6" fill="white" />
@@ -90,7 +90,7 @@ function Glyph({ id, uid }: { id: ToolIconId; uid: string }) {
           )}
         </g>
       );
-    case 'extracteur':
+    case 'frame-grabber':
       return (
         <g filter={shadow}>
           <rect x="18" y="13" width="32" height="24" rx="4" fill="white" fillOpacity="0.55" transform="rotate(8 34 25)" />

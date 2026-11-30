@@ -15,12 +15,12 @@ import type { RushKitTab } from './Navbar';
 import { ToolIcon, type ToolIconId } from '../tools/ToolIcons';
 
 const TOOL_ICON_ORDER: ToolIconId[] = [
-  'zones-securite',
-  'createur-lut',
-  'convertisseur',
-  'volume',
-  'calculateurs',
-  'extracteur',
+  'safe-zones',
+  'lut-creator',
+  'converter',
+  'loudness',
+  'calculators',
+  'frame-grabber',
 ];
 
 interface HomeTabProps {

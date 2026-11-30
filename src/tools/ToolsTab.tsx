@@ -22,37 +22,37 @@ export const TOOLS: Array<{
   component: React.FC<ToolProps>;
 }> = [
   {
-    id: 'zones-securite',
+    id: 'safe-zones',
     name: L('Zones de sécurité', 'Safe zones'),
     tagline: L('TikTok, Reels, Shorts : voyez où l’interface masque votre vidéo.', 'TikTok, Reels, Shorts: see where the app UI covers your video.'),
     component: SafeZonesTool,
   },
   {
-    id: 'createur-lut',
+    id: 'lut-creator',
     name: L('Créateur de LUT', 'LUT creator'),
     tagline: L('Une image source, une image de référence : obtenez la LUT .cube.', 'One source image, one reference image: get the .cube LUT.'),
     component: LutCreatorTool,
   },
   {
-    id: 'convertisseur',
+    id: 'converter',
     name: L('Convertir & compresser', 'Convert & compress'),
     tagline: L('MP4 ou WebM, taille cible, résolution : sans rien envoyer.', 'MP4 or WebM, target size, resolution: nothing uploaded.'),
     component: ConverterTool,
   },
   {
-    id: 'volume',
+    id: 'loudness',
     name: L('Volume LUFS', 'LUFS loudness'),
     tagline: L('Vérifiez le niveau sonore avant YouTube, Spotify ou la TV.', 'Check loudness before YouTube, Spotify or TV.'),
     component: LoudnessTool,
   },
   {
-    id: 'calculateurs',
+    id: 'calculators',
     name: L('Calculateurs', 'Calculators'),
     tagline: L('Poids et débit, timecode, ralenti, format d’image.', 'File size and bitrate, timecode, slow motion, aspect ratio.'),
     component: CalculatorsTool,
   },
   {
-    id: 'extracteur',
+    id: 'frame-grabber',
     name: L('Extracteur d’images', 'Frame grabber'),
     tagline: L('Captures image par image, planche contact, série en .zip.', 'Frame-accurate grabs, contact sheet, .zip series.'),
     component: FrameGrabTool,
