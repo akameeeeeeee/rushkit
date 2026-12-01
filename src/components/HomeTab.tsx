@@ -151,10 +151,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onOpenTool }) => {
             <div className="absolute inset-x-0 bottom-[16%] flex justify-center px-6">
               <p className="text-center text-[19px] sm:text-[23px] font-semibold tracking-[-0.015em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.45)]">
                 {L('Chaque mot arrive', 'Every word lands')}{' '}
-                <span className="rounded-[10px] bg-white/22 backdrop-blur-md px-2 py-0.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]">
-                  {L('au bon moment', 'right on time')}
+                {/* Highlight kept as one box: a blurred box split across two lines covers the words before it */}
+                <span className="inline-block max-w-full">
+                  <span className="inline-block rounded-[10px] bg-white/22 backdrop-blur-md px-2 py-0.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]">
+                    {L('au bon moment', 'right on time')}
+                  </span>
+                  <span className="text-white/45">.</span>
                 </span>
-                <span className="text-white/45">.</span>
               </p>
             </div>
           </div>
