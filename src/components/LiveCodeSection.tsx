@@ -1,4 +1,4 @@
-import { L, NUM_LOCALE } from '../lib/i18n';
+import { L, Lf, NUM_LOCALE } from '../lib/i18n';
 import React, { useMemo, useState } from 'react';
 import { fr } from '../lib/formatFr';
 import { Check, Copy, Download } from 'lucide-react';
@@ -296,7 +296,7 @@ export const LiveCodeSection: React.FC<LiveCodeSectionProps> = ({
     try {
       await navigator.clipboard.writeText(full.content);
       setCopied(true);
-      onNotify(L(`Code copié (${full.filename})`, `Code copied (${full.filename})`));
+      onNotify(Lf('Code copié ({0})', 'Code copied ({0})', full.filename));
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       onNotify(L('Impossible de copier le code.', 'Could not copy the code.'));
@@ -306,7 +306,7 @@ export const LiveCodeSection: React.FC<LiveCodeSectionProps> = ({
   const handleDownload = () => {
     const full = compileTarget(activeTarget, stack, { previewMode: false });
     downloadCompiledOutput(full);
-    onNotify(L(`Fichier téléchargé : ${full.filename}`, `File downloaded: ${full.filename}`));
+    onNotify(Lf('Fichier téléchargé : {0}', 'File downloaded: {0}', full.filename));
   };
 
   return (

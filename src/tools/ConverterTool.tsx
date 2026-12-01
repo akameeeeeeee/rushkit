@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useRef, useState } from 'react';
 import { Download, FileVideo, Loader2, RotateCcw, X } from 'lucide-react';
 import type { ToolProps } from './ToolsTab';
@@ -168,7 +168,7 @@ export const ConverterTool: React.FC<ToolProps> = ({ onNotify }) => {
       const blob = new Blob([buffer], { type: container === 'mp4' ? 'video/mp4' : 'video/webm' });
       setResult({ blob, name });
       setProgress(1);
-      onNotify(L(`Conversion terminée : ${fmtSize(blob.size)}`, `Conversion done: ${fmtSize(blob.size)}`));
+      onNotify(Lf('Conversion terminée : {0}', 'Conversion done: {0}', fmtSize(blob.size)));
     } catch (err) {
       setProgress(null);
       const canceled = err instanceof Error && err.name === 'ConversionCanceledError';

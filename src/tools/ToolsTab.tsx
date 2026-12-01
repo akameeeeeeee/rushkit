@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ToolIcon, type ToolIconId } from './ToolIcons';
@@ -103,7 +103,7 @@ export const ToolsTab: React.FC<ToolsTabProps> = ({ toolId, onOpenTool, onNotify
   return (
     <div className="pb-24 apple-fade-up">
       <PageHero
-        pill={L(`${TOOLS.length} outils · 100 % local · Gratuit`, `${TOOLS.length} tools · 100% local · Free`)}
+        pill={Lf('{0} outils · 100 % local · Gratuit', '{0} tools · 100% local · Free', TOOLS.length)}
         title={L('Les petits outils qui font gagner du temps.', 'The small tools that save you time.')}
         subtitle={L('Tout ce dont un monteur a besoin entre deux exports, directement dans le navigateur. Vos fichiers ne quittent jamais votre ordinateur.', 'Everything an editor needs between two exports, right in the browser. Your files never leave your computer.')}
       />

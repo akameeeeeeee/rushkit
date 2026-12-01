@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useMemo, useState } from 'react';
 import {
   Check,
@@ -92,7 +92,7 @@ export const ExportBentoSection: React.FC<ExportBentoSectionProps> = ({
   const handleDownloadSingle = (target: ExportTarget) => {
     const full = compileTarget(target, stack, { previewMode: false });
     downloadCompiledOutput(full);
-    onNotify(L(`Fichier téléchargé : ${full.filename}`, `File downloaded: ${full.filename}`));
+    onNotify(Lf('Fichier téléchargé : {0}', 'File downloaded: {0}', full.filename));
   };
 
   const handleCopySingle = async (target: ExportTarget) => {
@@ -100,7 +100,7 @@ export const ExportBentoSection: React.FC<ExportBentoSectionProps> = ({
     try {
       await navigator.clipboard.writeText(full.content);
       setCopiedTarget(target);
-      onNotify(L(`Code copié (${full.filename})`, `Code copied (${full.filename})`));
+      onNotify(Lf('Code copié ({0})', 'Code copied ({0})', full.filename));
       window.setTimeout(() => {
         setCopiedTarget((curr) => (curr === target ? null : curr));
       }, 1800);
@@ -261,7 +261,7 @@ export const ExportBentoSection: React.FC<ExportBentoSectionProps> = ({
                       }
                       className="ml-auto inline-flex items-center gap-0.5 text-[13px] font-medium text-[#0071e3] hover:underline underline-offset-4 cursor-pointer"
                     >
-                      <span>Guide</span>
+                      <span>{L('Guide', 'Guide')}</span>
                       <ChevronRight
                         className={`w-3.5 h-3.5 transition-transform ${
                           guideExpanded ? 'rotate-90' : ''

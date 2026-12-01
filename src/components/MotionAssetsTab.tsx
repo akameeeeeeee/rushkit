@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { NotifyFn } from '../lib/toast';
 import { fr } from '../lib/formatFr';
@@ -68,7 +68,7 @@ const CATEGORY_FILTERS: CategoryFilter[] = [
 ];
 
 const BACKDROP_OPTIONS: Array<{ id: AssetBackdrop; label: string }> = [
-  { id: 'transparent', label: 'Transparent' },
+  { id: 'transparent', label: L('Transparent', 'Transparent') },
   { id: 'green', label: L('Fond vert', 'Green') },
   { id: 'dark', label: L('Sombre', 'Dark') },
   { id: 'light', label: L('Clair', 'Light') },
@@ -395,7 +395,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
             setExportProgress(Math.round(Math.min(1, Math.max(0, p)) * 100));
           }
         );
-        onNotify(L(`Vidéo exportée : ${res.filename}`, `Video exported: ${res.filename}`));
+        onNotify(Lf('Vidéo exportée : {0}', 'Video exported: {0}', res.filename));
       } catch (err) {
         const msg =
           err instanceof Error
@@ -425,7 +425,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
   const handleExportPng = () => {
     try {
       exportAssetPng(config, isPlaying ? undefined : timeRef.current, dims.w, dims.h);
-      onNotify(L(`Image PNG ${dims.w}×${dims.h} transparente exportée (${activeMeta.name})`, `Transparent ${dims.w}×${dims.h} PNG exported (${activeMeta.name})`));
+      onNotify(Lf('Image PNG {0}×{1} transparente exportée ({2})', 'Transparent {0}×{1} PNG exported ({2})', dims.w, dims.h, activeMeta.name));
     } catch {
       onNotify(L('Impossible de générer le PNG.', 'Could not create the PNG.'));
     }
@@ -434,13 +434,13 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
   const handleExportAe = () => {
     const out = exportAssetAfterEffectsJsx(config, { width: dims.w, height: dims.h, fps: frameRateById(fpsId).value });
     downloadTextFile(out.filename, out.content);
-    onNotify(L(`Script After Effects exporté : ${out.filename}`, `After Effects script exported: ${out.filename}`));
+    onNotify(Lf('Script After Effects exporté : {0}', 'After Effects script exported: {0}', out.filename));
   };
 
   const handleExportFusion = () => {
     const out = exportAssetFusionSetting(config, { width: dims.w, height: dims.h, fps: frameRateById(fpsId).value });
     downloadTextFile(out.filename, out.content);
-    onNotify(L(`Macro DaVinci Fusion exportée : ${out.filename}`, `DaVinci Fusion macro exported: ${out.filename}`));
+    onNotify(Lf('Macro DaVinci Fusion exportée : {0}', 'DaVinci Fusion macro exported: {0}', out.filename));
   };
 
   const handleResetActiveAsset = () => {
@@ -516,7 +516,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
           : prev.lightLeak,
     }));
     handleReplay();
-    onNotify(L(`Modèle « ${activeMeta.name} » réinitialisé`, `“${activeMeta.name}” template reset`), {
+    onNotify(Lf('Modèle « {0} » réinitialisé', '“{0}” template reset', activeMeta.name), {
       label: L('Annuler', 'Undo'),
       onClick: () => onChangeConfig(before),
     });
@@ -806,7 +806,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
           <div data-tour="asset-export" className="bg-[#f5f5f7] rounded-[22px] p-4 border border-black/[0.05] space-y-4">
             <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
               <div>
-                <span className={LABEL_CLS}>Format</span>
+                <span className={LABEL_CLS}>{L('Format', 'Format')}</span>
                 <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white border border-black/[0.06]">
                   {ASPECTS.map((a) => (
                     <button
@@ -877,7 +877,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
               {exportMode !== null ? (
                 <>
                   <div className="flex-1 min-w-[180px]">
-                    <ProgressBar value={exportProgress / 100} label={L(`Rendu image par image · ${exportProgress} %`, `Rendering frame by frame · ${exportProgress}%`)} />
+                    <ProgressBar value={exportProgress / 100} label={Lf('Rendu image par image · {0} %', 'Rendering frame by frame · {0}%', exportProgress)} />
                   </div>
                   <SecondaryButton onClick={() => (exportSignal.current.canceled = true)}>{L('Annuler', 'Cancel')}</SecondaryButton>
                 </>
@@ -1680,7 +1680,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
                     />
                   </div>
                   <div>
-                    <label className={LABEL_CLS}>Date</label>
+                    <label className={LABEL_CLS}>{L('Date', 'Date')}</label>
                     <input
                       type="text"
                       value={config.youtubeComment.timeAgo}
@@ -1830,7 +1830,7 @@ export const MotionAssetsTab: React.FC<MotionAssetsTabProps> = ({
                     />
                   </div>
                   <div>
-                    <label className={LABEL_CLS}>Date</label>
+                    <label className={LABEL_CLS}>{L('Date', 'Date')}</label>
                     <input
                       type="text"
                       value={config.pressArticle.date}

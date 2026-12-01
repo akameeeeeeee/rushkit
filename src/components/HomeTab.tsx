@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React from 'react';
 import {
   ArrowRight,
@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: '1',
     title: L('Déposez', 'Drop'),
-    text: L(`Votre vidéo à sous-titrer ou à étalonner, ou un overlay parmi ${ASSET_CATALOG.length} modèles animés.`, `The video to subtitle or grade, or one of ${ASSET_CATALOG.length} animated overlays.`),
+    text: Lf('Votre vidéo à sous-titrer ou à étalonner, ou un overlay parmi {0} modèles animés.', 'The video to subtitle or grade, or one of {0} animated overlays.', ASSET_CATALOG.length),
   },
   {
     n: '2',
@@ -63,7 +63,7 @@ const FEATURES = [
   },
   {
     icon: Code2,
-    title: 'Open source',
+    title: L('Open source', 'Open source'),
     text: L('Code publié sous licence MIT. Gratuit, sans abonnement ni filigrane.', 'MIT-licensed code. Free, no subscription, no watermark.'),
   },
 ];

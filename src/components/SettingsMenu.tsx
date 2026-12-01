@@ -32,8 +32,10 @@ export const SettingsMenu: React.FC<{ tourId?: string | null }> = ({ tourId = nu
   };
 
   const languages: Array<{ id: Lang; label: string; native: string }> = [
-    { id: 'fr', label: 'Français', native: L('Français', 'French') },
     { id: 'en', label: 'English', native: L('Anglais', 'English') },
+    { id: 'fr', label: 'Français', native: L('Français', 'French') },
+    { id: 'es', label: 'Español', native: L('Espagnol', 'Spanish') },
+    { id: 'de', label: 'Deutsch', native: L('Allemand', 'German') },
   ];
   const themes: Array<{ id: ThemePref; label: string; icon: React.ReactNode }> = [
     { id: 'light', label: L('Clair', 'Light'), icon: <Sun className="w-4 h-4" /> },

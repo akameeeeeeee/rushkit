@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useMemo, useState } from 'react';
 import { Download, Loader2, RotateCcw } from 'lucide-react';
 import type { ToolProps } from './ToolsTab';
@@ -116,10 +116,10 @@ export const LoudnessTool: React.FC<ToolProps> = ({ onNotify }) => {
 
   const verdict = useMemo(() => {
     if (!result || !Number.isFinite(result.integrated)) return null;
-    if (Math.abs(delta) <= 1) return L(`Parfait pour ${target.label} : rien à changer.`, `Perfect for ${target.label}: nothing to change.`);
+    if (Math.abs(delta) <= 1) return Lf('Parfait pour {0} : rien à changer.', 'Perfect for {0}: nothing to change.', target.label);
     if (delta > 0)
-      return L(`${fr(delta, 1)} LU trop fort pour ${target.label} : la plateforme baissera le son. Baissez de ${fr(delta, 1)} dB.`, `${fr(delta, 1)} LU too loud for ${target.label}: the platform will turn it down. Lower by ${fr(delta, 1)} dB.`);
-    return L(`${fr(-delta, 1)} LU trop faible pour ${target.label} : votre vidéo sonnera moins fort que les autres. Montez de ${fr(-delta, 1)} dB.`, `${fr(-delta, 1)} LU too quiet for ${target.label}: your video will sound quieter than others. Raise by ${fr(-delta, 1)} dB.`);
+      return Lf('{0} LU trop fort pour {1} : la plateforme baissera le son. Baissez de {0} dB.', '{0} LU too loud for {1}: the platform will turn it down. Lower by {0} dB.', fr(delta, 1), target.label);
+    return Lf('{0} LU trop faible pour {1} : votre vidéo sonnera moins fort que les autres. Montez de {0} dB.', '{0} LU too quiet for {1}: your video will sound quieter than others. Raise by {0} dB.', fr(-delta, 1), target.label);
   }, [result, delta, target.label]);
 
   const exportNormalized = () => {
@@ -129,8 +129,8 @@ export const LoudnessTool: React.FC<ToolProps> = ({ onNotify }) => {
     downloadBlob(encodeWav(buffer, gainToTarget), name);
     onNotify(
       peakAfter > target.peak
-        ? L(`WAV exporté : ${name} — attention, crêtes au-dessus de ${target.peak} dBTP, ajoutez un limiteur.`, `WAV exported: ${name} — careful, peaks above ${target.peak} dBTP, add a limiter.`)
-        : L(`WAV normalisé exporté : ${name}`, `Normalized WAV exported: ${name}`)
+        ? Lf('WAV exporté : {0} — attention, crêtes au-dessus de {1} dBTP, ajoutez un limiteur.', 'WAV exported: {0} — careful, peaks above {1} dBTP, add a limiter.', name, target.peak)
+        : Lf('WAV normalisé exporté : {0}', 'Normalized WAV exported: {0}', name)
     );
   };
 

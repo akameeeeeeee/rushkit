@@ -1,4 +1,4 @@
-import { L, isEn } from '../lib/i18n';
+import { L, Lf, LANG } from '../lib/i18n';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Captions,
@@ -92,9 +92,12 @@ const ACCENTS = ['#FFE600', '#34C759', '#0A84FF', '#FF375F', '#FF9F0A', '#FFFFFF
 
 // Sample captions so the styles can be previewed before importing anything
 const DEMO_CAPTIONS: Caption[] = (() => {
-  const lines = isEn
-    ? ['Drop your video', 'and your subtitles', 'show up here', 'word by word.']
-    : ['Déposez votre vidéo', 'et vos sous-titres', 'apparaissent ici', 'mot par mot.'];
+  const lines = [
+    L('Déposez votre vidéo', 'Drop your video'),
+    L('et vos sous-titres', 'and your subtitles'),
+    L('apparaissent ici', 'show up here'),
+    L('mot par mot.', 'word by word.'),
+  ];
   let t = 0.2;
   return lines.map((l) => {
     const words = distribute(l.split(' '), t, t + 1.3);
@@ -155,7 +158,9 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
   const [overlayFormat, setOverlayFormat] = useState<VideoFormat>(
     () => loadPref('rushkit:subs-format', 'png') as VideoFormat
   );
-  const [language, setLanguage] = useState<(typeof LANGUAGES)[number]['id']>(isEn ? 'english' : 'french');
+  const [language, setLanguage] = useState<(typeof LANGUAGES)[number]['id']>(
+    ({ en: 'english', fr: 'french', es: 'spanish', de: 'german' } as const)[LANG]
+  );
   const [model, setModel] = useState<ModelSize>('base');
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [playing, setPlaying] = useState(true);
@@ -278,7 +283,7 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
     const saved = loadJson<SavedSession>(sessionKey(f));
     if (saved?.captions?.length) {
       setCaptions(saved.captions);
-      onNotify(L(`Travail restauré : ${saved.captions.length} sous-titres`, `Work restored: ${saved.captions.length} subtitles`), {
+      onNotify(Lf('Travail restauré : {0} sous-titres', 'Work restored: {0} subtitles', saved.captions.length), {
         label: L('Repartir de zéro', 'Start over'),
         onClick: () => setCaptions([]),
       });
@@ -371,7 +376,7 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
         onNotify(L('Aucune parole détectée.', 'No speech detected.'));
         return;
       }
-      onNotify(L(`${all.length} mots transcrits`, `${all.length} words transcribed`), {
+      onNotify(Lf('{0} mots transcrits', '{0} words transcribed', all.length), {
         label: L('Annuler', 'Undo'),
         onClick: () => setCaptions(before),
       });
@@ -391,7 +396,7 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
       return;
     }
     setCaptions(regroup(caps));
-    onNotify(L(`${caps.length} sous-titres importés`, `${caps.length} subtitles imported`), { label: L('Annuler', 'Undo'), onClick: () => setCaptions(before) });
+    onNotify(Lf('{0} sous-titres importés', '{0} subtitles imported', caps.length), { label: L('Annuler', 'Undo'), onClick: () => setCaptions(before) });
   };
 
   const baseName = file ? file.name.replace(/\.[^.]+$/, '') : 'rushkit';
@@ -406,7 +411,7 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
       new Blob([toSrt(captions, style.uppercase && style.preset !== 'cinema', rules)], { type: 'text/plain' }),
       name
     );
-    onNotify(L(`Sous-titres exportés : ${name}`, `Subtitles exported: ${name}`));
+    onNotify(Lf('Sous-titres exportés : {0}', 'Subtitles exported: {0}', name));
   }, [captions, baseName, style, rules, onNotify]);
 
   const exportVtt = () => {
@@ -416,7 +421,7 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
       new Blob([toVtt(captions, style.uppercase && style.preset !== 'cinema', rules)], { type: 'text/vtt' }),
       name
     );
-    onNotify(L(`Sous-titres exportés : ${name}`, `Subtitles exported: ${name}`));
+    onNotify(Lf('Sous-titres exportés : {0}', 'Subtitles exported: {0}', name));
   };
 
   useEffect(() => {
@@ -457,11 +462,11 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
           exportSignal.current
         );
         downloadBlob(blob, name);
-        onNotify(L(`Exporté : ${name}`, `Exported: ${name}`));
+        onNotify(Lf('Exporté : {0}', 'Exported: {0}', name));
       } else if (file) {
         const blob = await exportBurnedMp4(file, captions, drawStyle, onProgress, exportSignal.current, writable);
         if (blob) downloadBlob(blob, burnName);
-        onNotify(writable ? L(`Enregistré sur le disque : ${burnName}`, `Saved to disk: ${burnName}`) : L(`Exporté : ${burnName}`, `Exported: ${burnName}`));
+        onNotify(writable ? Lf('Enregistré sur le disque : {0}', 'Saved to disk: {0}', burnName) : Lf('Exporté : {0}', 'Exported: {0}', burnName));
       }
     } catch (err) {
       onNotify(err instanceof Error ? err.message : L('Export impossible.', 'Export failed.'));
@@ -736,7 +741,7 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
             full
             options={[
               { id: 'text', label: L('Texte', 'Text') },
-              { id: 'style', label: 'Style' },
+              { id: 'style', label: L('Style', 'Style') },
               { id: 'rules', label: L('Règles', 'Rules') },
             ]}
           />
@@ -851,9 +856,9 @@ export const SubtitlesTab: React.FC<SubtitlesTabProps> = ({ onNotify, primaryAct
                   </div>
                   {tooFast > 0 && (
                     <p className="mb-2 rounded-xl bg-[#ff9f0a]/10 px-3 py-2 text-[12px] leading-snug text-[#9a5b00]">
-                      {isEn
-                        ? `${tooFast} subtitle${tooFast > 1 ? 's are' : ' is'} too fast to read (over ${rules.maxCps} characters per second). Shorten the text or lengthen its duration.`
-                        : `${tooFast} sous-titre${tooFast > 1 ? 's' : ''} trop rapide${tooFast > 1 ? 's' : ''} à lire (plus de ${rules.maxCps} caractères par seconde). Raccourcissez le texte ou allongez sa durée.`}
+                      {tooFast > 1
+                        ? Lf('{0} sous-titres trop rapides à lire (plus de {1} caractères par seconde). Raccourcissez le texte ou allongez sa durée.', '{0} subtitles are too fast to read (over {1} characters per second). Shorten the text or lengthen its duration.', tooFast, rules.maxCps)
+                        : Lf('1 sous-titre trop rapide à lire (plus de {0} caractères par seconde). Raccourcissez le texte ou allongez sa durée.', '1 subtitle is too fast to read (over {0} characters per second). Shorten the text or lengthen its duration.', rules.maxCps)}
                     </p>
                   )}
                   <div ref={listRef} className="max-h-[420px] overflow-y-auto space-y-1.5 pr-1 -mr-1">

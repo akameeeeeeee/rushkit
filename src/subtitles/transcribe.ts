@@ -1,4 +1,4 @@
-import { L, isEn } from '../lib/i18n';
+import { L } from '../lib/i18n';
 import { wordsFromWhisper, type Word } from './captions';
 
 export type ModelSize = 'tiny' | 'base' | 'small';
@@ -135,7 +135,7 @@ export function transcribe(
         resolve(all);
       } else if (m.type === 'error') {
         w.removeEventListener('message', onMessage);
-        reject(new Error(isEn ? 'Could not load or run the transcription model.' : m.message));
+        reject(new Error(L(m.message, 'Could not load or run the transcription model.')));
       }
     };
     w.addEventListener('message', onMessage);

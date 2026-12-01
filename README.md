@@ -44,7 +44,7 @@ TikTok / Reels / Shorts safe zones, LUT creator by color transfer, video convert
 
 ### And also
 
-English and French interface (switch from the ••• menu), light and dark appearance, and a short tutorial the first time you open each tool.
+Interface in English, French, Spanish and German (switch from the ••• menu), light and dark appearance, and a short tutorial the first time you open each tool.
 
 ---
 
@@ -79,7 +79,7 @@ src/
 └── lib/          frame-by-frame export, languages, theme, preferences
 ```
 
-Interface strings are written in place as `L('français', 'English')`, so each text sits next to its translation (`src/lib/i18n.ts`).
+Interface strings are written in place as `L('français', 'English')`, so each text sits next to its translation (`src/lib/i18n.ts`). Spanish and German come from `src/lib/locales/es.json` and `de.json`, keyed by the English text; `node scripts/extract-strings.mjs` lists the strings they must cover.
 
 Dark mode is generated from the interface palette: after adding new colors, run `python scripts/gen-dark-css.py` again.
 

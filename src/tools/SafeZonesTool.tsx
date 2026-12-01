@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, ImageDown, RotateCcw } from 'lucide-react';
 import type { ToolProps } from './ToolsTab';
@@ -253,7 +253,7 @@ export const SafeZonesTool: React.FC<ToolProps> = ({ onNotify }) => {
       if (!blob) return;
       const name = `rushkit-zones-${platform}-${W}x${H}${transparent ? '-transparent' : ''}.png`;
       downloadBlob(blob, name);
-      onNotify(L(`PNG exporté : ${name}`, `PNG exported: ${name}`));
+      onNotify(Lf('PNG exporté : {0}', 'PNG exported: {0}', name));
     }, 'image/png');
   };
 

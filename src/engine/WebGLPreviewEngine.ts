@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import type { EffectStack, FootageSourceId } from '../types/forge';
 import { cloneEffectStack } from '../lib/presets';
 import { ProceduralFootage, type ProceduralSceneId } from './ProceduralFootage';
@@ -925,7 +925,7 @@ export class WebGLPreviewEngine {
           URL.revokeObjectURL(nextUrl);
           reject(
             new Error(
-              L(`Ce navigateur ne sait pas lire « ${file.name} » (ProRes, BRAW, R3D, HEVC 10 bits…). Exportez un proxy H.264 depuis votre logiciel de montage.`, `This browser can’t read “${file.name}” (ProRes, BRAW, R3D, 10-bit HEVC…). Export an H.264 proxy from your editing software.`)
+              Lf('Ce navigateur ne sait pas lire « {0} » (ProRes, BRAW, R3D, HEVC 10 bits…). Exportez un proxy H.264 depuis votre logiciel de montage.', 'This browser can’t read “{0}” (ProRes, BRAW, R3D, 10-bit HEVC…). Export an H.264 proxy from your editing software.', file.name)
             )
           );
         };

@@ -28,7 +28,7 @@ import { RushKitMark, SoftwareLogo } from './components/SoftwareLogos';
 import type { ToastAction } from './lib/toast';
 import type { CameraProfileId } from './engine/cameraProfiles';
 import { loadPref, savePref } from './lib/prefs';
-import { L } from './lib/i18n';
+import { L, Lf } from './lib/i18n';
 import { CreatorCredit } from './components/CreatorCredit';
 
 function slugifyPreset(name: string): string {
@@ -309,7 +309,7 @@ export const App: React.FC = () => {
       applyGradingWithUndo(
         enforceCinemaGradingStack(preset.stack),
         preset.id,
-        L(`Étalonnage « ${preset.name} » appliqué`, `“${preset.name}” grade applied`)
+        Lf('Étalonnage « {0} » appliqué', '“{0}” grade applied', preset.name)
       );
     },
     [applyGradingWithUndo]
@@ -377,7 +377,7 @@ export const App: React.FC = () => {
       try {
         const info = await engine.loadCustomFile(file);
         setCustomMedia(info);
-        showToast(L(`Média chargé : ${info.name}`, `Media loaded: ${info.name}`));
+        showToast(Lf('Média chargé : {0}', 'Media loaded: {0}', info.name));
         document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
         const msg =
@@ -403,7 +403,7 @@ export const App: React.FC = () => {
     if (!engine) return;
     const filename = `${slugifyPreset(stack.name)}-frame.png`;
     engine.captureSnapshot(filename);
-    showToast(L(`Image enregistrée : ${filename}`, `Image saved: ${filename}`));
+    showToast(Lf('Image enregistrée : {0}', 'Image saved: {0}', filename));
   }, [stack.name, showToast]);
 
   const handleExportZip = useCallback(async () => {
@@ -412,7 +412,7 @@ export const App: React.FC = () => {
     try {
       const res = await downloadCompleteZipPack(gradedStack);
       showToast(
-        L(`Pack téléchargé : ${res.filename} (${res.fileCount} fichiers)`, `Pack downloaded: ${res.filename} (${res.fileCount} files)`)
+        Lf('Pack téléchargé : {0} ({1} fichiers)', 'Pack downloaded: {0} ({1} files)', res.filename, res.fileCount)
       );
     } catch {
       showToast(L('Erreur lors de la génération de l’archive ZIP.', 'Could not build the ZIP archive.'));
@@ -453,7 +453,7 @@ export const App: React.FC = () => {
     const single = (target: ExportTarget) => () => {
       const out = compileTarget(target, gradedStack);
       downloadCompiledOutput(out);
-      showToast(L(`Fichier téléchargé : ${out.filename}`, `File downloaded: ${out.filename}`));
+      showToast(Lf('Fichier téléchargé : {0}', 'File downloaded: {0}', out.filename));
     };
     const logo = (t: ExportTarget) => <SoftwareLogo target={t} size={32} />;
     // Only the .cube carries the LOG → Rec.709 conversion; the presets go after the user's own

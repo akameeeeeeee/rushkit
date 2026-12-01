@@ -1147,7 +1147,7 @@ export const StudioSection: React.FC<StudioSectionProps> = ({
                 onChange={(contrast) => onUpdateColor({ contrast })}
               />
               <AppleSliderRow
-                label="Saturation"
+                label={L('Saturation', 'Saturation')}
                 hint={L('Intensité des couleurs', 'Color intensity')}
                 minLabel={L('Noir et blanc', 'Black & white')}
                 maxLabel={L('Plus vif', 'More vivid')}

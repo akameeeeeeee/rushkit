@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Camera,
@@ -145,7 +145,7 @@ export const FrameGrabTool: React.FC<ToolProps> = ({ onNotify }) => {
     const blob = await canvasToBlob(c, format);
     const name = `${baseName}_${tc(v.currentTime, fps).replace(/:/g, '-')}.${format}`;
     downloadBlob(blob, name);
-    onNotify(L(`Image exportée : ${name} (${c.width}×${c.height})`, `Frame exported: ${name} (${c.width}×${c.height})`));
+    onNotify(Lf('Image exportée : {0} ({1}×{2})', 'Frame exported: {0} ({1}×{2})', name, c.width, c.height));
   };
 
   const sampleTimes = () =>
@@ -206,7 +206,7 @@ export const FrameGrabTool: React.FC<ToolProps> = ({ onNotify }) => {
       if (sheetUrl) URL.revokeObjectURL(sheetUrl);
       setSheetUrl(URL.createObjectURL(blob));
       downloadBlob(blob, `${baseName}_planche-contact.jpg`);
-      onNotify(L(`Planche contact exportée (${count} images)`, `Contact sheet exported (${count} frames)`));
+      onNotify(Lf('Planche contact exportée ({0} images)', 'Contact sheet exported ({0} frames)', count));
     } finally {
       setBusy(null);
     }
@@ -226,7 +226,7 @@ export const FrameGrabTool: React.FC<ToolProps> = ({ onNotify }) => {
       }
       const out = await zip.generateAsync({ type: 'blob' });
       downloadBlob(out, `${baseName}_${count}-images.zip`);
-      onNotify(L(`${count} images exportées en .zip`, `${count} frames exported as .zip`));
+      onNotify(Lf('{0} images exportées en .zip', '{0} frames exported as .zip', count));
     } finally {
       setBusy(null);
     }

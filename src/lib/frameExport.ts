@@ -1,4 +1,4 @@
-import { L, isEn } from './i18n';
+import { L, Lf, decimalComma } from './i18n';
 /**
  * Offline frame exporter shared by the motion assets and the animated subtitles.
  * Every frame is rendered at an exact timestamp (never in real time), so the result
@@ -92,26 +92,16 @@ export async function exportPngSequence(job: FrameJob, baseName: string): Promis
     folder.file(`${baseName}_${String(i).padStart(digits, '0')}.png`, png);
     if (i % 4 === 0) job.onProgress((i / n) * 0.9);
   }
-  const readme = isEn
-    ? [
-        `Transparent PNG sequence · ${job.width}×${job.height} · ${n} frames at ${fpsLabel(job.fps)} fps`,
-        '',
-        'Premiere Pro: File > Import, select the first image and tick “Image Sequence”.',
-        `  Then right-click the clip > Modify > Interpret Footage > ${fpsLabel(job.fps)} fps.`,
-        'Final Cut Pro: import the folder; set the frame rate in the inspector if needed.',
-        'DaVinci Resolve: the Media Pool groups the images into a single clip automatically.',
-        'After Effects: File > Import, tick “PNG Sequence”.',
-      ]
-    : [
-        `Séquence PNG transparente · ${job.width}×${job.height} · ${n} images à ${fpsLabel(job.fps)} im/s`,
-        '',
-        'Premiere Pro : Fichier > Importer, sélectionnez la première image et cochez « Séquence d’images ».',
-        `  Puis clic droit sur le clip > Modifier > Interpréter le métrage > ${fpsLabel(job.fps)} im/s.`,
-        'Final Cut Pro : importez le dossier, les images forment un seul plan (réglez la cadence dans l’inspecteur).',
-        'DaVinci Resolve : dans le Media Pool, les images sont regroupées automatiquement en un seul plan.',
-        'After Effects : Fichier > Importer, cochez « Séquence PNG ».',
-      ];
-  folder.file(isEn ? 'README.txt' : 'LISEZMOI.txt', readme.join('\n'));
+  const readme = [
+    Lf('Séquence PNG transparente · {0}×{1} · {2} images à {3} im/s', 'Transparent PNG sequence · {0}×{1} · {2} frames at {3} fps', job.width, job.height, n, fpsLabel(job.fps)),
+    '',
+    L('Premiere Pro : Fichier > Importer, sélectionnez la première image et cochez « Séquence d’images ».', 'Premiere Pro: File > Import, select the first image and tick “Image Sequence”.'),
+    Lf('  Puis clic droit sur le clip > Modifier > Interpréter le métrage > {0} im/s.', '  Then right-click the clip > Modify > Interpret Footage > {0} fps.', fpsLabel(job.fps)),
+    L('Final Cut Pro : importez le dossier, les images forment un seul plan (réglez la cadence dans l’inspecteur).', 'Final Cut Pro: import the folder; set the frame rate in the inspector if needed.'),
+    L('DaVinci Resolve : dans le Media Pool, les images sont regroupées automatiquement en un seul plan.', 'DaVinci Resolve: the Media Pool groups the images into a single clip automatically.'),
+    L('After Effects : Fichier > Importer, cochez « Séquence PNG ».', 'After Effects: File > Import, tick “PNG Sequence”.'),
+  ];
+  folder.file(L('LISEZMOI.txt', 'README.txt'), readme.join('\n'));
   const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' }, (m) =>
     job.onProgress(0.9 + (m.percent / 100) * 0.1)
   );
@@ -182,7 +172,7 @@ async function renderInto(
 }
 
 export const fpsLabel = (fps: number) =>
-  Math.abs(fps - Math.round(fps)) < 0.001 ? String(Math.round(fps)) : isEn ? fps.toFixed(3) : fps.toFixed(3).replace('.', ',');
+  Math.abs(fps - Math.round(fps)) < 0.001 ? String(Math.round(fps)) : decimalComma ? fps.toFixed(3).replace('.', ',') : fps.toFixed(3);
 
 /** Run one of the three formats; returns the blob and the file name to save. */
 export async function exportFrames(

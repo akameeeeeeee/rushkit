@@ -1,4 +1,4 @@
-import { L, NUM_LOCALE } from '../lib/i18n';
+import { L, Lf, NUM_LOCALE } from '../lib/i18n';
 import React, { useMemo, useState } from 'react';
 import type { ToolProps } from './ToolsTab';
 import { INPUT_CLS, LABEL_CLS, Segmented } from '../components/ui';
@@ -250,7 +250,7 @@ const SpeedCalculator: React.FC = () => {
       <p className="text-[12px] text-[#86868b]">
         {speed > 1
           ? L('La cadence filmée est plus basse que celle de la timeline : le plan sera accéléré.', 'The shooting frame rate is lower than the timeline’s: the clip will play faster.')
-          : L(`Ralenti ×${fr(1 / speed, 1)} sans image dupliquée ni interpolation.`, `${fr(1 / speed, 1)}× slow motion with no duplicated or interpolated frames.`)}
+          : Lf('Ralenti ×{0} sans image dupliquée ni interpolation.', '{0}× slow motion with no duplicated or interpolated frames.', fr(1 / speed, 1))}
       </p>
     </Card>
   );

@@ -1,4 +1,4 @@
-import { L } from '../lib/i18n';
+import { L, Lf } from '../lib/i18n';
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Download, GripVertical, X } from 'lucide-react';
 import type { ToolProps } from './ToolsTab';
@@ -129,7 +129,7 @@ export const LutCreatorTool: React.FC<ToolProps> = ({ onNotify }) => {
         .replace(/^-|-$/g, '') || 'rushkit-lut';
     const name = `${slug}.cube`;
     downloadBlob(new Blob([lutToCube(lut, lutName || 'RushKit LUT')], { type: 'text/plain' }), name);
-    onNotify(L(`LUT exportée : ${name}`, `LUT exported: ${name}`));
+    onNotify(Lf('LUT exportée : {0}', 'LUT exported: {0}', name));
   };
 
   const set = (patch: Partial<MatchSettings>) => setSettings((s) => ({ ...s, ...patch }));
