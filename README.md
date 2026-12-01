@@ -6,7 +6,7 @@ Animated subtitles transcribed on your own machine, overlays ready to composite,
 
 **→ [rushkit.vercel.app](https://rushkit.vercel.app)** · **▶ [Watch the presentation video](docs/rushkit-presentation.mp4)**
 
-[![RushKit presentation video](docs/screenshots/home.jpg)](docs/rushkit-presentation.mp4)
+https://github.com/user-attachments/assets/765f9e18-6c3a-4758-ac83-f3d49ab45495
 
 ---
 
