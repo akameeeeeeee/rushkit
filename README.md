@@ -4,7 +4,7 @@
 
 Animated subtitles transcribed on your own machine, overlays ready to composite, color grading from your camera's LOG profile, and the small tools editors reach for every day. Nothing to install, no account, nothing uploaded to a server.
 
-**→ [rushkit.vercel.app](https://rushkit.vercel.app)** · **▶ [Watch the presentation video](docs/rushkit-presentation.mp4)**
+**→ [rushkit.vercel.app](https://rushkit.vercel.app)**
 
 https://github.com/user-attachments/assets/765f9e18-6c3a-4758-ac83-f3d49ab45495
 
